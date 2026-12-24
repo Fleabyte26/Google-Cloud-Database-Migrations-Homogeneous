@@ -4,7 +4,7 @@ Answers for the three module quizzes of this course, and a tutorial for its lab.
 
 ## Read first
 
-1. The Module 1 and Module 2 quizzes have faulty answer keys (checked Dec 23, 2026). The correct answers score 30% and 20%. To pass, use the list "Answers the quiz accepts" under each quiz.
+1. All three module quizzes have faulty answer keys (checked Dec 23, 2026). The correct answers score 30%, 20% and 20%. To pass, use the list "Answers the quiz accepts" under each quiz.
 2. Judge each question by the color of its feedback box, not by the words in it. Blue means it was counted as correct. Red means it was counted as wrong. One red box in this quiz says "That's correct" and one blue box says "That's incorrect".
 3. Some answer options are the leftover placeholder "Replace text". They are never the answer.
 4. You get three attempts. The page then says to wait 24 hours, but the Retake link worked straight away for us.
@@ -104,7 +104,53 @@ These are the answers that are right on the subject. Learn these ones. Only ques
 
 ## Module 3 Quiz
 
-Coming.
+This quiz has the same fault. The correct answers scored 20%.
+
+Questions 3, 7 and 10 have checkboxes. The quiz expects two boxes on each. Tick exactly the two given and leave the others empty.
+
+### Answers the quiz accepts
+
+Scored 90% on Dec 23, 2026. One of questions 1, 4, 6 and 8 was still counted wrong. If one of those is red for you, the only choice left on it is its fourth option, "Replace Text".
+
+1. Third option: "The Full Recovery Model."
+2. First option: "MS-CDC relies on SQL Server Agent jobs to scan the transaction log and populate the change tables that Database Migration Service reads."
+3. First and second boxes: "The database is in the Simple Recovery Model." and "The sysadmin role granted to the DMS user is causing extra logging."
+4. Third option: "By taking automated backups every 10 minutes."
+5. First option: "Pay-as-you-go (PAYG), as it is the only licensing option available for Cloud SQL."
+6. Second option: "The password for the app_user was not migrated by Database Migration Service."
+7. First and third boxes: "SQL Server Agent jobs are stored in the msdb system database and are not migrated by DMS; they must be scripted and recreated manually." and "The service account for Cloud SQL lacks IAM permissions to run SQL Server Agent jobs."
+8. Third option: "Set the maintenance window to occur during peak business hours."
+9. Third option: "The ability to "Force Plan," which instructs the optimizer to use a specific, known-good execution plan from its history."
+10. First and second boxes: "Define a maintenance window for a quiet period and configure "Deny maintenance periods" for business-critical times like month-end billing." and "Disable all maintenance, as patching is no longer required in a managed service."
+
+### The correct answers
+
+These are the answers that are right on the subject. Learn these ones. Only questions 2 and 9 match the list above.
+
+1. Second option: "Microsoft Change Data Capture (MS-CDC)."
+   It is the SQL Server feature that records ongoing changes for the migration to read.
+2. First option: "MS-CDC relies on SQL Server Agent jobs to scan the transaction log and populate the change tables that Database Migration Service reads."
+   Without the Agent, the capture job never runs and no changes are recorded.
+3. Third box only: "The Database Migration Service job has been stopped or is lagging, which prevents the transaction log from being truncated."
+   The log cannot be cleared until the changes in it have been read.
+4. Second option: "By synchronously replicating writes at the disk level to a standby instance in a different zone."
+   A write is confirmed only after it is in both zones, so a zone failure loses nothing.
+5. Second option: "Bring your own license (BYOL), which requires configuring the instance for a customer-managed license to avoid being charged for a new one."
+   This is the answer the course intends for reusing existing licenses.
+6. Third option: "The new app_user login on Cloud SQL was created with a different SID than the original, orphaning the database user."
+   The database user is tied to the old login's SID, so the new login does not match it.
+7. First box only: "SQL Server Agent jobs are stored in the msdb system database and are not migrated by DMS; they must be scripted and recreated manually."
+   The migration copies user databases, not the system database that holds the jobs.
+8. Second option: "Verify that Query Store is enabled for the migrated database."
+   Query Store is what records the baseline you compare against later.
+9. Third option: "The ability to "Force Plan," which instructs the optimizer to use a specific, known-good execution plan from its history."
+   It restores the earlier good plan without touching the application.
+10. First box only: "Define a maintenance window for a quiet period and configure "Deny maintenance periods" for business-critical times like month-end billing."
+    Patching still happens, at a time you choose, and never during critical periods.
+
+### A tip for checkbox questions
+
+Each ticked box gets its own colored feedback box. If a checkbox question is counted wrong, tick every box on the next attempt and read the colors. The blue ones are the boxes the quiz expects.
 
 ## Lab
 
