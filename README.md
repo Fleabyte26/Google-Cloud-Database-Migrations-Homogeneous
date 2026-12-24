@@ -1,10 +1,10 @@
 # Google Cloud Database Migrations: Homogeneous
 
-Answers for the three module quizzes of this course, and a tutorial for its lab.
+Answers for the four module quizzes of this course, and a tutorial for its lab.
 
 ## Read first
 
-1. All three module quizzes have faulty answer keys (checked Dec 23, 2026). The correct answers score 30%, 20% and 20%. To pass, use the list "Answers the quiz accepts" under each quiz.
+1. All four module quizzes have faulty answer keys (checked Dec 23, 2026). The correct answers score 30%, 20%, 20% and 20%. To pass, use the list "Answers the quiz accepts" under each quiz.
 2. Judge each question by the color of its feedback box, not by the words in it. Blue means it was counted as correct. Red means it was counted as wrong. One red box in this quiz says "That's correct" and one blue box says "That's incorrect".
 3. Some answer options are the leftover placeholder "Replace text". They are never the answer.
 4. You get three attempts. The page then says to wait 24 hours, but the Retake link worked straight away for us.
@@ -151,6 +151,50 @@ These are the answers that are right on the subject. Learn these ones. Only ques
 ### A tip for checkbox questions
 
 Each ticked box gets its own colored feedback box. If a checkbox question is counted wrong, tick every box on the next attempt and read the colors. The blue ones are the boxes the quiz expects.
+
+## Module 4 Quiz
+
+This quiz has the same fault. The correct answers scored 20%.
+
+### Answers the quiz accepts
+
+Scored 90% on Dec 23, 2026. Questions 1 to 8 are confirmed. One of questions 9 and 10 was still counted wrong. If one of those is red for you, the only choice left on it is a "Replace text" option.
+
+1. First option: "A SELECT COUNT(*) query showing that the row counts for every table match."
+2. First option: "Filters"
+3. First option: "Promote the Database Migration Service job."
+4. First option: "Verify that the replication lag in Database Migration Service is a stable zero, and then promote the migration job."
+5. Third option: "Stop the application servers to prevent any further data being written to the new database."
+6. First option: "Storing the database password in Secret Manager."
+7. First option: "Use IAM database authentication."
+8. Second option: "The Modernization path required migrating "out-of-band" objects, while the Replatform path did not."
+9. Third option: "Stopping the application servers."
+10. Second option: "Checking for and migrating custom PostgreSQL extensions."
+
+### The correct answers
+
+These are the answers that are right on the subject. Learn these ones. Only questions 4 and 5 match the list above.
+
+1. Second option: "A data validation tool (DVT) report showing a successful column-level hash comparison."
+   Matching row counts do not prove the contents match. A hash comparison does.
+2. Third option: "Parallel-jobs"
+   Running validation jobs in parallel is what shortens the time for very large tables.
+3. Second option: "Lower the time-to-live (TTL) on the application's database DNS record."
+   A short TTL set a day ahead lets the DNS change take effect quickly at cutover.
+4. First option: "Verify that the replication lag in Database Migration Service is a stable zero, and then promote the migration job."
+   With the application stopped, confirm the target has everything, then promote.
+5. Third option: "Stop the application servers to prevent any further data being written to the new database."
+   Stop new writes first, then point the application back to the source.
+6. Second option: "IAM database authentication."
+   It uses short-lived tokens, so there is no long-lived password to store.
+7. Third option: "Store the password in Secret Manager and grant the application's service account the secretmanager.secretAccessor role."
+   When the code cannot change, keep the password in a managed secret with access limited to the application.
+8. First option: "The Modernization path was chosen to enable innovation for the EHR system, while the Replatform path was chosen for efficiency for the billing system."
+   The two paths were chosen for different business goals.
+9. Second option: "Promoting the Database Migration Service job."
+   Promotion breaks replication from the source, so going back after it is much harder.
+10. Third option: "Scripting SQL Server Logins with their original SIDs to prevent "orphaned users.""
+    Logins recreated with new SIDs no longer match the database users.
 
 ## Lab
 
