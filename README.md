@@ -198,4 +198,4 @@ These are the answers that are right on the subject. Learn these ones. Only ques
 
 ## Lab
 
-Coming.
+GSP918, Migrate to Cloud SQL for PostgreSQL Using Database Migration Service: [GSP918.md](GSP918.md)
